@@ -1,7 +1,7 @@
 <?php
 
-// 編集
 Route::get('/todo', 'TodoController@index');
+Route::get('/todo/create','TodoController@create'); //追記
 
 /*
 |--------------------------------------------------------------------------
