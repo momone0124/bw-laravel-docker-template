@@ -2,37 +2,36 @@
 
 namespace App\Http\Controllers;
 
-//追加
 use App\Todo;
-use Illuminate\Http\Request; //追記
+use Illuminate\Http\Request; 
 
 
 class TodoController extends Controller
 {
     public function index()
     {
-        $todo = new Todo();
-        $todos = $todo->all();
+        $todo = new Todo(); //TODOモデルのインスタンス作成
+        $todos = $todo->all(); //todosテーブルの全レコードを取得
 
         return view('todo.index',['todos' => $todos]); 
     }
 
     public function create()
     {
-    // TODO: 第一引数を指定
-    return view('todo.create'); 
+        
+    return view('todo.create');
+
     }
 
-    public function store(Request $request) 
+    public function store(Request $request) //Requestクラスのインスタンスとして渡される
     {
-        $inputs = $request->all();//変更
-        dd($inputs);//追記
+        $inputs = $request->all(); //送信されてきた全入力を連想配列で取得
 
-        $todo = new Todo();
-        $todo->fill($inputs); //変更
-        $todo->save();
+        $todo = new Todo(); //TODOモデルのインスタンス作成
+        $todo->fill($inputs); //連想配列の値をまとめて代入（$fillableに許可したカラムのみ）
+        $todo->save(); 
 
-        return redirect()->route('todo.index'); 
+        return redirect()->route('todo.index');
 
     }
 
